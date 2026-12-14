@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pe-capstone-svc
+  namespace: dev
+  labels:
+    app: pe-capstone-app
+spec:
+  type: ClusterIP
+  selector:
+    app: pe-capstone-app
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http
